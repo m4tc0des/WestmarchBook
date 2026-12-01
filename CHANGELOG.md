@@ -24,7 +24,7 @@ Comparação em relação à versão `2.2.0`, trazendo refatoração completa de
 - **Pesquisa e Cadastro de Livros:**
   - Novos filtros combinados na tela **Pesquisar** por *Tipo de Item*, *Idioma*, *Gênero*, *Somente disponíveis*, *Título*, *ISBN*, *CDD*, *Autor*, *Editora*, *Tombo* e *ID*.
   - Botão **Ver Registros** operacional no módulo de livros e substituição dos ícones de olho em emoji por glifos de `Segoe Fluent Icons`.
-- **Modal "Selecionar / Gerenciar Autores" Escalável:** Janela ampliada (`840×650`) com tabela exibindo Código, Nome e Cutter, ações realocadas para a barra inferior e carregamento sob demanda (inicia vazia para não sobrecarregar com centenas de autores, filtra em tempo real por **Nome, Cutter ou ID** e lista todos ao clicar no botão azul **`🔍 Buscar`**).
+- **Modal "Selecionar / Gerenciar Autores" Escalável:** Janela ampliada (`840×650`) com tabela exibindo Código, Nome e Cutter, ações realocadas para a barra inferior e carregamento sob demanda (inicia vazia para não sobrecarregar com centenas de autores, filtra em tempo real por **Nome, Cutter ou ID** e lista todos ao clicar no botão azul **`Buscar`**).
 - **Correção de Fuso Horário em Empréstimos:** Conversão correta de timestamps UTC do banco para horário local na listagem e resumo de empréstimos.
 - **Empacotamento Windows Self-Contained:** Ajuste do fluxo de publicação para gerar binários `Release` autossuficientes (`win-x64`, `.NET 10` e `Windows App SDK` embutidos) prontos para instalação em máquinas limpas.
 
