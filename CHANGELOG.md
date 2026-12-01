@@ -1,5 +1,33 @@
 # Changelog - WestmarchBook
 
+## [2.3.0] - 2026-12-01
+Comparação em relação à versão `2.2.0`, trazendo refatoração completa de domínio/banco, módulos de configurações e relatórios PDF, filtros avançados e melhorias visuais e de escalabilidade no Desktop.
+
+### Adicionado
+- **Módulo de Configurações com Controle de Acesso (`SystemSetting`):**
+  - Nova entidade `SystemSettings` (padrão inicial: `15` dias de empréstimo e limite de `5` livros simultâneos por leitor) com endpoints dedicados em `SystemSettingsController` (`GET`, `PATCH` e `POST /verify-password`).
+  - Tela **Configurações** no Desktop protegida pelo modal **Acesso Restrito** (exige a senha do usuário conectado) e submenu lateral **Geral** com edição de prazo padrão e limite total de livros ativos por leitor, refletindo imediatamente no `RegisterRentUseCase` e no `RentsViewModel`.
+- **Empréstimos Master-Detail (`Rent` / `RentItem`):** Suporte a empréstimo de **1 ou mais exemplares físicos (`TomboNumber`)** na mesma transação, devolução total ou individual por exemplar, registro da data real de devolução e bloqueio automático quando o leitor atinge o limite configurado de livros em aberto.
+- **Catalogação Expandida (Tipos de Item, Idiomas, Cutter e Aquisição):**
+  - Entidades e CRUD completo para **Tipos de Item** (`ItemTypes`, sob controle do bibliotecário) e **Idiomas** (`Languages`, com seed padrão *Português (Brasil)*, *Inglês* e *Espanhol*).
+  - Novos metadados de obra: `Edition`, `PublicationYear` (`int`), `IsbnNumber`, `CddNumber`, `AcquisitionType` (*Compra* / *Doação*) e `CutterNumber` em autores.
+- **Leitores com Endereço Completo e ViaCEP:** Novo Value Object `Address`, campo opcional `RgNumber`, `Email` e `CpfNumber` opcionais (com validação matemática do CPF quando informado) e endpoint `GET /address/{zipCode}` para preenchimento automático via **ViaCEP** no Desktop.
+- **Central de Relatórios em PDF:** Geração de relatório de acervo com **QuestPDF** (`GenerateBookReportUseCase`), pré-visualização em tela no Desktop e exportação em PDF.
+- **Versão Dinâmica e Identidade Visual Atualizada:** Leitura automática da versão do Assembly (`v2.3.0`) nas telas de Login, Cadastro e rodapé do Dashboard, além do novo ícone oficial da aplicação em Desktop e API.
+- **Migrations MySQL e Upgrade SQLite:** Novas migrations EF Core para MySQL (`DomainAuditRefactor` e `AddSystemSettingsModule`) e rotina incremental `UpgradeSqliteSchemaAsync` garantindo criação e migração segura de bancos SQLite existentes.
+- **Nova Suíte de Testes Desktop:** Adicionado projeto `tests/Desktop.Tests` com testes automatizados para ViewModels, fluxos de configuração/empréstimos/filtros e upgrade de schema SQLite legado.
+
+### Corrigido & Melhorado
+- **Dashboard & Menu Lateral:**
+  - Remoção de logomarcas duplicadas no Dashboard (mantendo apenas uma logo centralizada com fundo transparente) e aplicação de desfoque moderado na imagem de fundo para preservar a privacidade dos leitores.
+  - Renomeação dos botões laterais **"Incluir Livro"** → **"Livros"** e **"Incluir Leitores"** → **"Leitores"**, e do card **"Membros Ativos"** → **"Leitores Ativos"**.
+- **Pesquisa e Cadastro de Livros:**
+  - Novos filtros combinados na tela **Pesquisar** por *Tipo de Item*, *Idioma*, *Gênero*, *Somente disponíveis*, *Título*, *ISBN*, *CDD*, *Autor*, *Editora*, *Tombo* e *ID*.
+  - Botão **Ver Registros** operacional no módulo de livros e substituição dos ícones de olho em emoji por glifos de `Segoe Fluent Icons`.
+- **Modal "Selecionar / Gerenciar Autores" Escalável:** Janela ampliada (`840×650`) com tabela exibindo Código, Nome e Cutter, ações realocadas para a barra inferior e carregamento sob demanda (inicia vazia para não sobrecarregar com centenas de autores, filtra em tempo real por **Nome, Cutter ou ID** e lista todos ao clicar no botão azul **`🔍 Buscar`**).
+- **Correção de Fuso Horário em Empréstimos:** Conversão correta de timestamps UTC do banco para horário local na listagem e resumo de empréstimos.
+- **Empacotamento Windows Self-Contained:** Ajuste do fluxo de publicação para gerar binários `Release` autossuficientes (`win-x64`, `.NET 10` e `Windows App SDK` embutidos) prontos para instalação em máquinas limpas.
+
 ## [2.2.0] - 2026-11-06
 ### Adicionado
 - **Submodal de Seleção e Edição de Leitores (Novo Empréstimo):** Substituição do dropdown simples por uma janela modal dedicada com busca dinâmica por **Nome**, **CPF**, **E-mail**, **Telefone** ou **ID**. Inclui bloqueio visual e funcional para leitores com status *Bloqueado* ou inativos, além de botão **Editar** integrado para corrigir dados cadastrais durante o atendimento.
