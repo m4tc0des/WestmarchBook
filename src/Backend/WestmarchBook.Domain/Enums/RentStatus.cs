@@ -3,5 +3,6 @@
 public enum RentStatus
 {
     Active = 1,
-    Finished = 2    
+    Finished = 2,
+    Late = 3
 }
