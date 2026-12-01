@@ -165,8 +165,8 @@
   <data name="VALIDATION_BOOK_DESCRIPTION_REQUIRED" xml:space="preserve">
     <value>A descrição do livro é obrigatória.</value>
   </data>
-  <data name="VALIDATION_BOOK_PUBLICATION_DATE_INVALID" xml:space="preserve">
-    <value>A data de publicação não pode ser uma data futura.</value>
+  <data name="VALIDATION_BOOK_PUBLICATION_YEAR_INVALID" xml:space="preserve">
+    <value>O ano de publicação inválido.</value>
   </data>
   <data name="VALIDATION_BOOK_PUBLISHER_REQUIRED" xml:space="preserve">
     <value>A editora é obrigatória.</value>
@@ -239,9 +239,6 @@
   </data>
   <data name="VALIDATION_READER_PHONE_INVALID" xml:space="preserve">
     <value>O telefone está inválido.</value>
-  </data>
-  <data name="VALIDATION_READER_DOCUMENTNUMBER_REQUIRED" xml:space="preserve">
-    <value>O CPF é obrigatório.</value>
   </data>
   <data name="VALIDATION_READER_DOCUMENTNUMBER_INVALID" xml:space="preserve">
     <value>O numero de CPF informado é inválido.</value>
@@ -329,5 +326,113 @@
   </data>
   <data name="VALIDATION_GENRE_HAS_LINKED_BOOKS" xml:space="preserve">
     <value>Este gênero não pode ser excluído pois possui livros vinculados.</value>
+  </data>
+  <data name="VALIDATION_BOOK_ISBN_REQUIRED" xml:space="preserve">
+    <value>O ISBN é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_BOOK_ISBN_ALREADY_EXISTS" xml:space="preserve">
+    <value>O ISBN informado já está cadastrado.</value>
+  </data>
+  <data name="VALIDATION_BOOK_CDD_REQUIRED" xml:space="preserve">
+    <value>O CDD é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_BOOK_CDD_INVALID" xml:space="preserve">
+    <value>O CDD informado é inválido.</value>
+  </data>
+  <data name="VALIDATION_BOOK_ISBN_INVALID" xml:space="preserve">
+    <value>O ISBN informado é invalido.</value>
+  </data>
+  <data name="VALIDATION_BOOK_NUMBER_PAGES_INVALID" xml:space="preserve">
+    <value>Número de páginas inválido.</value>
+  </data>
+  <data name="VALIDATION_AUTHOR_CUTTER_REQUIRED" xml:space="preserve">
+    <value>O Cutter é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_AUTHOR_CUTTER_INVALID" xml:space="preserve">
+    <value>O Cutter informado é inválido.</value>
+  </data>
+  <data name="ERROR_BOOK_CANNOT_BE_DELETED_HAS_RENTS" xml:space="preserve">
+    <value>Não é possível deletar, livro possui emprestimo vinculado.</value>
+  </data>
+  <data name="ADDRESS_ZIPCODE_NOT_FOUND" xml:space="preserve">
+    <value>Cep não encontrado.</value>
+  </data>
+  <data name="VALIDATION_BOOK_EDITION_MAX_LENGTH" xml:space="preserve">
+    <value>A edição do livro não pode ter mais de 50 caracteres.</value>
+  </data>
+  <data name="VALIDATION_BOOK_ACQUISITION_TYPE_INVALID" xml:space="preserve">
+    <value>O tipo de aquisição informado é inválido.</value>
+  </data>
+  <data name="VALIDATION_BOOK_ITEM_TYPE_REQUIRED" xml:space="preserve">
+    <value>O tipo de item é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_BOOK_LANGUAGE_REQUIRED" xml:space="preserve">
+    <value>O idioma é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_BOOK_TOMBO_DUPLICATED" xml:space="preserve">
+    <value>Não é permitido informar números de tombo duplicados.</value>
+  </data>
+  <data name="VALIDATION_BOOK_TOMBO_ALREADY_EXISTS" xml:space="preserve">
+    <value>O número de tombo informado já está cadastrado.</value>
+  </data>
+  <data name="VALIDATION_ITEM_TYPE_NAME_REQUIRED" xml:space="preserve">
+    <value>O nome do tipo de item é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_ITEM_TYPE_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>O nome do tipo de item não deve ultrapassar 50 caracteres.</value>
+  </data>
+  <data name="VALIDATION_ITEM_TYPE_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>O tipo de item informado já existe.</value>
+  </data>
+  <data name="VALIDATION_ITEM_TYPE_NOT_FOUND" xml:space="preserve">
+    <value>Não conseguimos encontrar este tipo de item.</value>
+  </data>
+  <data name="VALIDATION_ITEM_TYPE_HAS_LINKED_BOOKS" xml:space="preserve">
+    <value>Este tipo de item não pode ser excluído pois possui livros vinculados.</value>
+  </data>
+  <data name="VALIDATION_LANGUAGE_NAME_REQUIRED" xml:space="preserve">
+    <value>O nome do idioma é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_LANGUAGE_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>O nome do idioma não deve ultrapassar 50 caracteres.</value>
+  </data>
+  <data name="VALIDATION_LANGUAGE_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>O idioma informado já existe.</value>
+  </data>
+  <data name="VALIDATION_LANGUAGE_NOT_FOUND" xml:space="preserve">
+    <value>Não conseguimos encontrar este idioma.</value>
+  </data>
+  <data name="VALIDATION_LANGUAGE_HAS_LINKED_BOOKS" xml:space="preserve">
+    <value>Este idioma não pode ser excluído pois possui livros vinculados.</value>
+  </data>
+  <data name="VALIDATION_READER_RG_INVALID" xml:space="preserve">
+    <value>O número de RG informado é inválido.</value>
+  </data>
+  <data name="VALIDATION_READER_ADDRESS_REQUIRED" xml:space="preserve">
+    <value>O endereço do leitor é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_READER_ADDRESS_CITY_REQUIRED" xml:space="preserve">
+    <value>A cidade do endereço é obrigatória.</value>
+  </data>
+  <data name="VALIDATION_READER_ADDRESS_STATE_INVALID" xml:space="preserve">
+    <value>O estado (UF) informado é inválido.</value>
+  </data>
+  <data name="VALIDATION_READER_ADDRESS_ZIPCODE_INVALID" xml:space="preserve">
+    <value>O CEP informado é inválido.</value>
+  </data>
+  <data name="ERROR_READER_CANNOT_BE_DELETED_HAS_RENTS" xml:space="preserve">
+    <value>Este leitor não pode ser excluído pois possui histórico de empréstimos.</value>
+  </data>
+  <data name="VALIDATION_RENT_ITEMS_REQUIRED" xml:space="preserve">
+    <value>Ao menos um exemplar deve ser informado no empréstimo.</value>
+  </data>
+  <data name="VALIDATION_RENT_BOOK_COPIES_DUPLICATED" xml:space="preserve">
+    <value>Não é permitido informar exemplares duplicados no mesmo empréstimo.</value>
+  </data>
+  <data name="RENT_ITEM_NOT_FOUND" xml:space="preserve">
+    <value>Item de empréstimo não encontrado.</value>
+  </data>
+  <data name="RENT_ITEM_ALREADY_RETURNED" xml:space="preserve">
+    <value>Este item do empréstimo já foi devolvido.</value>
   </data>
 </root>

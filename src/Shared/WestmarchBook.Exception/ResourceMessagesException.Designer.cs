@@ -61,6 +61,15 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cep não encontrado..
+        /// </summary>
+        public static string ADDRESS_ZIPCODE_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("ADDRESS_ZIPCODE_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Inclusão de Livros.
         /// </summary>
         public static string BOOK_FORM_TITLE_CREATE {
@@ -75,6 +84,15 @@ namespace WestmarchBook.Exception {
         public static string BOOK_FORM_TITLE_EDIT {
             get {
                 return ResourceManager.GetString("BOOK_FORM_TITLE_EDIT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não é possível deletar, livro possui emprestimo vinculado..
+        /// </summary>
+        public static string ERROR_BOOK_CANNOT_BE_DELETED_HAS_RENTS {
+            get {
+                return ResourceManager.GetString("ERROR_BOOK_CANNOT_BE_DELETED_HAS_RENTS", resourceCulture);
             }
         }
         
@@ -151,6 +169,24 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O Cutter informado é inválido..
+        /// </summary>
+        public static string VALIDATION_AUTHOR_CUTTER_INVALID {
+            get {
+                return ResourceManager.GetString("VALIDATION_AUTHOR_CUTTER_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O Cutter é obrigatório..
+        /// </summary>
+        public static string VALIDATION_AUTHOR_CUTTER_REQUIRED {
+            get {
+                return ResourceManager.GetString("VALIDATION_AUTHOR_CUTTER_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Este autor não pode ser excluído pois possui livros vinculados..
         /// </summary>
         public static string VALIDATION_AUTHOR_HAS_LINKED_BOOKS {
@@ -223,6 +259,24 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O CDD informado é inválido..
+        /// </summary>
+        public static string VALIDATION_BOOK_CDD_INVALID {
+            get {
+                return ResourceManager.GetString("VALIDATION_BOOK_CDD_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O CDD é obrigatório..
+        /// </summary>
+        public static string VALIDATION_BOOK_CDD_REQUIRED {
+            get {
+                return ResourceManager.GetString("VALIDATION_BOOK_CDD_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copia de livro não disponivel..
         /// </summary>
         public static string VALIDATION_BOOK_COPY_NOT_AVAILABLE {
@@ -286,6 +340,33 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O ISBN informado já está cadastrado..
+        /// </summary>
+        public static string VALIDATION_BOOK_ISBN_ALREADY_EXISTS {
+            get {
+                return ResourceManager.GetString("VALIDATION_BOOK_ISBN_ALREADY_EXISTS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O ISBN informado é invalido..
+        /// </summary>
+        public static string VALIDATION_BOOK_ISBN_INVALID {
+            get {
+                return ResourceManager.GetString("VALIDATION_BOOK_ISBN_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O ISBN é obrigatório..
+        /// </summary>
+        public static string VALIDATION_BOOK_ISBN_REQUIRED {
+            get {
+                return ResourceManager.GetString("VALIDATION_BOOK_ISBN_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Não conseguimos encontrar este livro..
         /// </summary>
         public static string VALIDATION_BOOK_NOT_FOUND {
@@ -295,11 +376,20 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A data de publicação não pode ser uma data futura..
+        ///   Looks up a localized string similar to Número de páginas inválido..
         /// </summary>
-        public static string VALIDATION_BOOK_PUBLICATION_DATE_INVALID {
+        public static string VALIDATION_BOOK_NUMBER_PAGES_INVALID {
             get {
-                return ResourceManager.GetString("VALIDATION_BOOK_PUBLICATION_DATE_INVALID", resourceCulture);
+                return ResourceManager.GetString("VALIDATION_BOOK_NUMBER_PAGES_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O ano de publicação inválido..
+        /// </summary>
+        public static string VALIDATION_BOOK_PUBLICATION_YEAR_INVALID {
+            get {
+                return ResourceManager.GetString("VALIDATION_BOOK_PUBLICATION_YEAR_INVALID", resourceCulture);
             }
         }
         
@@ -381,6 +471,51 @@ namespace WestmarchBook.Exception {
         public static string VALIDATION_EMAIL_REQUIRED {
             get {
                 return ResourceManager.GetString("VALIDATION_EMAIL_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Este gênero não pode ser excluído pois possui livros vinculados..
+        /// </summary>
+        public static string VALIDATION_GENRE_HAS_LINKED_BOOKS {
+            get {
+                return ResourceManager.GetString("VALIDATION_GENRE_HAS_LINKED_BOOKS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O gênero informado já existe..
+        /// </summary>
+        public static string VALIDATION_GENRE_NAME_ALREADY_EXISTS {
+            get {
+                return ResourceManager.GetString("VALIDATION_GENRE_NAME_ALREADY_EXISTS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O nome do gênero não deve ultrapassar 100 caracteres..
+        /// </summary>
+        public static string VALIDATION_GENRE_NAME_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("VALIDATION_GENRE_NAME_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O nome do gênero é obrigatório..
+        /// </summary>
+        public static string VALIDATION_GENRE_NAME_REQUIRED {
+            get {
+                return ResourceManager.GetString("VALIDATION_GENRE_NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não conseguimos encontrar este gênero..
+        /// </summary>
+        public static string VALIDATION_GENRE_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("VALIDATION_GENRE_NOT_FOUND", resourceCulture);
             }
         }
         
@@ -538,15 +673,6 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to O CPF é obrigatório..
-        /// </summary>
-        public static string VALIDATION_READER_DOCUMENTNUMBER_REQUIRED {
-            get {
-                return ResourceManager.GetString("VALIDATION_READER_DOCUMENTNUMBER_REQUIRED", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to O nome do leitor é obrigatório..
         /// </summary>
         public static string VALIDATION_READER_FULLNAME_REQUIRED {
@@ -646,51 +772,6 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Este gênero não pode ser excluído pois possui livros vinculados..
-        /// </summary>
-        public static string VALIDATION_GENRE_HAS_LINKED_BOOKS {
-            get {
-                return ResourceManager.GetString("VALIDATION_GENRE_HAS_LINKED_BOOKS", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to O gênero informado já existe..
-        /// </summary>
-        public static string VALIDATION_GENRE_NAME_ALREADY_EXISTS {
-            get {
-                return ResourceManager.GetString("VALIDATION_GENRE_NAME_ALREADY_EXISTS", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to O nome do gênero não deve ultrapassar 100 caracteres..
-        /// </summary>
-        public static string VALIDATION_GENRE_NAME_MAX_LENGTH {
-            get {
-                return ResourceManager.GetString("VALIDATION_GENRE_NAME_MAX_LENGTH", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to O nome do gênero é obrigatório..
-        /// </summary>
-        public static string VALIDATION_GENRE_NAME_REQUIRED {
-            get {
-                return ResourceManager.GetString("VALIDATION_GENRE_NAME_REQUIRED", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Não conseguimos encontrar este gênero..
-        /// </summary>
-        public static string VALIDATION_GENRE_NOT_FOUND {
-            get {
-                return ResourceManager.GetString("VALIDATION_GENRE_NOT_FOUND", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Código de verificação inválido ou expirado..
         /// </summary>
         public static string VERIFICATION_CODE_INVALID {
@@ -698,5 +779,32 @@ namespace WestmarchBook.Exception {
                 return ResourceManager.GetString("VERIFICATION_CODE_INVALID", resourceCulture);
             }
         }
+
+        public static string VALIDATION_BOOK_EDITION_MAX_LENGTH => ResourceManager.GetString("VALIDATION_BOOK_EDITION_MAX_LENGTH", resourceCulture);
+        public static string VALIDATION_BOOK_ACQUISITION_TYPE_INVALID => ResourceManager.GetString("VALIDATION_BOOK_ACQUISITION_TYPE_INVALID", resourceCulture);
+        public static string VALIDATION_BOOK_ITEM_TYPE_REQUIRED => ResourceManager.GetString("VALIDATION_BOOK_ITEM_TYPE_REQUIRED", resourceCulture);
+        public static string VALIDATION_BOOK_LANGUAGE_REQUIRED => ResourceManager.GetString("VALIDATION_BOOK_LANGUAGE_REQUIRED", resourceCulture);
+        public static string VALIDATION_BOOK_TOMBO_DUPLICATED => ResourceManager.GetString("VALIDATION_BOOK_TOMBO_DUPLICATED", resourceCulture);
+        public static string VALIDATION_BOOK_TOMBO_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_BOOK_TOMBO_ALREADY_EXISTS", resourceCulture);
+        public static string VALIDATION_ITEM_TYPE_NAME_REQUIRED => ResourceManager.GetString("VALIDATION_ITEM_TYPE_NAME_REQUIRED", resourceCulture);
+        public static string VALIDATION_ITEM_TYPE_NAME_MAX_LENGTH => ResourceManager.GetString("VALIDATION_ITEM_TYPE_NAME_MAX_LENGTH", resourceCulture);
+        public static string VALIDATION_ITEM_TYPE_NAME_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_ITEM_TYPE_NAME_ALREADY_EXISTS", resourceCulture);
+        public static string VALIDATION_ITEM_TYPE_NOT_FOUND => ResourceManager.GetString("VALIDATION_ITEM_TYPE_NOT_FOUND", resourceCulture);
+        public static string VALIDATION_ITEM_TYPE_HAS_LINKED_BOOKS => ResourceManager.GetString("VALIDATION_ITEM_TYPE_HAS_LINKED_BOOKS", resourceCulture);
+        public static string VALIDATION_LANGUAGE_NAME_REQUIRED => ResourceManager.GetString("VALIDATION_LANGUAGE_NAME_REQUIRED", resourceCulture);
+        public static string VALIDATION_LANGUAGE_NAME_MAX_LENGTH => ResourceManager.GetString("VALIDATION_LANGUAGE_NAME_MAX_LENGTH", resourceCulture);
+        public static string VALIDATION_LANGUAGE_NAME_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_LANGUAGE_NAME_ALREADY_EXISTS", resourceCulture);
+        public static string VALIDATION_LANGUAGE_NOT_FOUND => ResourceManager.GetString("VALIDATION_LANGUAGE_NOT_FOUND", resourceCulture);
+        public static string VALIDATION_LANGUAGE_HAS_LINKED_BOOKS => ResourceManager.GetString("VALIDATION_LANGUAGE_HAS_LINKED_BOOKS", resourceCulture);
+        public static string VALIDATION_READER_RG_INVALID => ResourceManager.GetString("VALIDATION_READER_RG_INVALID", resourceCulture);
+        public static string VALIDATION_READER_ADDRESS_REQUIRED => ResourceManager.GetString("VALIDATION_READER_ADDRESS_REQUIRED", resourceCulture);
+        public static string VALIDATION_READER_ADDRESS_CITY_REQUIRED => ResourceManager.GetString("VALIDATION_READER_ADDRESS_CITY_REQUIRED", resourceCulture);
+        public static string VALIDATION_READER_ADDRESS_STATE_INVALID => ResourceManager.GetString("VALIDATION_READER_ADDRESS_STATE_INVALID", resourceCulture);
+        public static string VALIDATION_READER_ADDRESS_ZIPCODE_INVALID => ResourceManager.GetString("VALIDATION_READER_ADDRESS_ZIPCODE_INVALID", resourceCulture);
+        public static string ERROR_READER_CANNOT_BE_DELETED_HAS_RENTS => ResourceManager.GetString("ERROR_READER_CANNOT_BE_DELETED_HAS_RENTS", resourceCulture);
+        public static string VALIDATION_RENT_ITEMS_REQUIRED => ResourceManager.GetString("VALIDATION_RENT_ITEMS_REQUIRED", resourceCulture);
+        public static string VALIDATION_RENT_BOOK_COPIES_DUPLICATED => ResourceManager.GetString("VALIDATION_RENT_BOOK_COPIES_DUPLICATED", resourceCulture);
+        public static string RENT_ITEM_NOT_FOUND => ResourceManager.GetString("RENT_ITEM_NOT_FOUND", resourceCulture);
+        public static string RENT_ITEM_ALREADY_RETURNED => ResourceManager.GetString("RENT_ITEM_ALREADY_RETURNED", resourceCulture);
     }
 }
