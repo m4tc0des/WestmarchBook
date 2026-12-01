@@ -1,5 +1,21 @@
 # Changelog - WestmarchBook
 
+## [2.3.1] - 2026-12-01
+Atualização focada em correções de bugs reportados no uso em Desktop, edição de Tipos de Item e reconstrução completa da Central de Relatórios.
+
+### Adicionado & Melhorado
+- **Central de Relatórios Completa (3 Relatórios com Filtros Avançados):**
+  - **Paridade Total entre Pré-visualização e PDF:** Os relatórios agora compartilham a mesma estrutura QuestPDF (`ReportPdfDocumentHelper`), exibindo na pré-visualização em tela todas as informações completas do PDF final (filtros aplicados, painel de totalizadores e todas as colunas sem omissões) com área de visualização ampliada.
+  - **Relatório de Livros:** Novos filtros combinados por **Status** (*Todos*, *Ativos*, *Inativos*), **Autor**, **Editora**, **Gênero**, **Ano de Publicação**, **Tipo do Item** e **Idioma**, exibindo código, status, título, edição, páginas, autores (com Cutter), editora, gêneros, tipo, idioma, ano, ISBN, CDD, aquisição e tombos/exemplares.
+  - **Relatório de Autores (`GenerateAuthorReportUseCase`):** Novo relatório com filtros por **Nome ou Cutter**, **Status**, **Vínculo com Obras**, **Editora** e **Gênero**, exibindo o código Cutter, quantidade de obras e títulos vinculados no acervo.
+  - **Relatório de Empréstimos e Devoluções (`GenerateRentReportUseCase`):** Novo relatório unificado com modo **Todos**, **Em Aberto** (destacando data de retirada e **previsão de devolução** / atraso) ou **Devoluções** (exibindo data de retirada e **data real de devolução**), opção **Somente empréstimos em atraso** e filtros por **Leitor** e **Livro** (totalizando exatamente os 3 relatórios operacionais, sem relatório de publicadoras).
+- **Seleção e Edição de Tipos de Item (Inclusão e Edição de Livros):** Novo modal **Selecionar / Gerenciar Tipos de Item** que já carrega imediatamente os tipos cadastrados ao clicar no botão ao lado de `Tipo de Item *`, permitindo selecionar, **incluir**, **editar** o nome de um tipo existente e **excluir** (com validação de vínculo), atualizando em tempo real o catálogo e a busca.
+- **Máscaras Automáticas no Cadastro de Leitores:** Formatação automática em tempo real durante a digitação de **Telefone**, **CPF**, **RG** e **CEP**, removendo a pontuação na persistência para salvar apenas os caracteres limpos no banco de dados.
+
+### Corrigido
+- **Reativação de Leitores:** Corrigido o bug que exibia `"Leitor não encontrado."` ao desativar um leitor e tentar reativá-lo em seguida (`SetActiveStatus` em `ReaderRepository` e `ReadersViewModel`).
+- **Consulta de CEP em Leitores:** Removida a referência explícita a "ViaCEP" no rótulo da tela e ajustado o foco automático após o preenchimento do CEP para posicionar o cursor no campo **Logradouro (Rua / Av.)** em vez de **Número**.
+
 ## [2.3.0] - 2026-12-01
 Comparação em relação à versão `2.2.0`, trazendo refatoração completa de domínio/banco, módulos de configurações e relatórios PDF, filtros avançados e melhorias visuais e de escalabilidade no Desktop.
 
