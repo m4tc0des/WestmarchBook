@@ -16,13 +16,16 @@ O **WestmarchBook** centraliza toda a rotina operacional da biblioteca e catalog
   * Login tradicional com **JWT** (*Access Token* + *Refresh Token* com rotação), login social com **Google**, recuperação de senha por código via e-mail e hashing **Argon2id**.
   * Tela de **Configurações** protegida por confirmação de senha do operador conectado, permitindo ajustar dinamicamente o prazo padrão de devolução e o limite máximo de livros emprestados simultaneamente por leitor.
 * **Catalogação Completa do Acervo:**
-  * Gestão de **Livros**, **Autores** (com tabela **Cutter** e associação N:N), **Editoras**, **Gêneros**, **Tipos de Item** e **Idiomas**.
+  * Gestão de **Livros**, **Autores** (com tabela **Cutter** e associação N:N), **Editoras**, **Gêneros**, **Tipos de Item** (com seleção, inclusão e edição direta no cadastro/edição de livros) e **Idiomas**.
   * Controle de **exemplares físicos (`BookCopy` / `TomboNumber`)**, ISBN, CDD, edição, ano de publicação, tipo de aquisição (*Compra* ou *Doação*) e capas armazenadas localmente ou no **Azure Blob Storage**.
-* **Pesquisa Avançada e Relatórios:**
+* **Pesquisa Avançada e Central de Relatórios (PDF e Pré-visualização):**
   * Busca combinada por *Tipo de Item*, *Idioma*, *Gênero*, disponibilidade, *Título*, *ISBN*, *CDD*, *Autor*, *Editora*, *Tombo* e *ID*.
-  * Geração de **relatórios do acervo em PDF** via **QuestPDF** com pré-visualização integrada no Desktop.
-* **Leitores com ViaCEP e Empréstimos Master-Detail:**
-  * Cadastro de leitores com validação matemática de CPF, RG, telefone, e-mail opcional e preenchimento automático de endereço por **CEP** via integração com o **ViaCEP**.
+  * Central de relatórios via **QuestPDF** com **pré-visualização fiel ao PDF** em tela e 3 relatórios filtráveis:
+    * **Relatório de Livros:** informações bibliográficas completas e exemplares/tombos, com filtros por *Status*, *Autor*, *Editora*, *Gênero*, *Ano de Publicação*, *Tipo do Item* e *Idioma*.
+    * **Relatório de Autores:** listagem com código Cutter, status e obras vinculadas, com filtros por *Nome/Cutter*, *Status*, *Vínculo com Obras*, *Editora* e *Gênero*.
+    * **Relatório de Empréstimos e Devoluções:** modos *Todos*, *Em Aberto* (com **previsão de devolução** e destaque de atraso) e *Devoluções* (com **data real de devolução**), além de filtros por *Leitor*, *Livro* e *Somente em atraso*.
+* **Leitores com Máscaras, CEP e Empréstimos Master-Detail:**
+  * Cadastro de leitores com máscaras automáticas na digitação (*Telefone*, *CPF*, *RG* e *CEP*, persistindo dados sanitizados no banco), validação matemática de CPF, e-mail opcional e preenchimento automático de endereço por **CEP**.
   * Empréstimos com **múltiplos exemplares** na mesma transação, cálculo automático da data prevista conforme configurações do sistema, devolução total ou por item e bloqueio por atraso/limite excedido.
 * **Gestão de Usuários e Background Jobs:** Edição de perfil, troca de foto e **exclusão de conta assíncrona** via **RabbitMQ**.
 
