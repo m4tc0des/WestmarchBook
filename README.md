@@ -1,52 +1,62 @@
 # WestmarchBook
 
-Sistema completo de gerenciamento de biblioteca, com controle de acervo, exemplares físicos, leitores, empréstimos e autenticação, construído com **Clean Architecture** e **.NET 10** (API RESTful + aplicativo Desktop).
+Sistema completo de gerenciamento de biblioteca desenvolvido com **Clean Architecture** e **.NET 10**, composto por uma **API RESTful** em ASP.NET Core e um cliente **Desktop Windows em .NET MAUI**. Permite operar de forma autônoma em **SQLite** (modo demonstração/local) ou conectado ao backend em produção com **MySQL**, mensageria e armazenamento em nuvem.
 
 ---
 
 ## O que o projeto resolve
 
-O **WestmarchBook** centraliza a operação de uma biblioteca desde o cadastro de obras e cópias físicas até o acompanhamento de leitores e devoluções, combinando uma API desacoplada para produção (MySQL, mensageria e armazenamento em nuvem) com uma interface desktop multiplataforma em **.NET MAUI**.
+O **WestmarchBook** centraliza toda a rotina operacional da biblioteca — catalogação bibliográfica, controle individual de exemplares por número de Tombo, cadastro completo de leitores, empréstimos com múltiplos exemplares, relatórios em PDF e parâmetros configuráveis da instituição — em uma única solução estruturada para manutenção e evolução contínua.
 
 ---
 
 ## Principais Funcionalidades
 
-* **Autenticação e Segurança:** Login com JWT (*Access Token* + *Refresh Token* com rotação automática), login social com **Google**, recuperação de senha por código enviado via e-mail e hashing com **Argon2id**.
-* **Gestão de Usuários:** Cadastro, edição de perfil, upload de foto e **exclusão de conta assíncrona** processada em background via **RabbitMQ**.
-* **Acervo Literário:** Gestão completa de livros, autores e editoras, com controle individual de **exemplares físicos**, filtros combinados e upload de capas e ilustrações no **Azure Blob Storage**.
-* **Leitores e Empréstimos:** Cadastro de leitores com validação de CPF, telefone, e-mail e município, além de controle de empréstimos por exemplar disponível e devoluções.
-* **Aplicativo Desktop (.NET MAUI):** Interface organizada com MVVM, métricas operacionais e integração com login Google e armazenamento local.
+* **Autenticação, Segurança e Acesso Restrito:**
+  * Login tradicional com **JWT** (*Access Token* + *Refresh Token* com rotação), login social com **Google**, recuperação de senha por código via e-mail e hashing **Argon2id**.
+  * Tela de **Configurações** protegida por confirmação de senha do operador conectado, permitindo ajustar dinamicamente o prazo padrão de devolução e o limite máximo de livros emprestados simultaneamente por leitor.
+* **Catalogação Completa do Acervo:**
+  * Gestão de **Livros**, **Autores** (com tabela **Cutter** e associação N:N), **Editoras**, **Gêneros**, **Tipos de Item** e **Idiomas**.
+  * Controle de **exemplares físicos (`BookCopy` / `TomboNumber`)**, ISBN, CDD, edição, ano de publicação, tipo de aquisição (*Compra* ou *Doação*) e capas armazenadas localmente ou no **Azure Blob Storage**.
+* **Pesquisa Avançada e Relatórios:**
+  * Busca combinada por *Tipo de Item*, *Idioma*, *Gênero*, disponibilidade, *Título*, *ISBN*, *CDD*, *Autor*, *Editora*, *Tombo* e *ID*.
+  * Geração de **relatórios do acervo em PDF** via **QuestPDF** com pré-visualização integrada no Desktop.
+* **Leitores com ViaCEP e Empréstimos Master-Detail:**
+  * Cadastro de leitores com validação matemática de CPF, RG, telefone, e-mail opcional e preenchimento automático de endereço por **CEP** via integração com o **ViaCEP**.
+  * Empréstimos com **múltiplos exemplares** na mesma transação, cálculo automático da data prevista conforme configurações do sistema, devolução total ou por item e bloqueio por atraso/limite excedido.
+* **Gestão de Usuários e Background Jobs:** Edição de perfil, troca de foto e **exclusão de conta assíncrona** via **RabbitMQ**.
 
 ---
 
 ## Stack e Decisões Técnicas
 
-* **Backend:** ASP.NET Core Web API (.NET 10) seguindo Clean Architecture (`Domain`, `Application`, `Infrastructure`, `Api`)
-* **Banco de Dados:** Entity Framework Core com suporte a **MySQL** (produção/Docker) e **SQLite** (execução local)
-* **Mensageria & Cloud:** RabbitMQ (`RabbitMQ.Client`), Azure Blob Storage (`Azure.Storage.Blobs`) e serviço transacional de e-mail (Brevo)
+* **Backend:** ASP.NET Core Web API (.NET 10) em **Clean Architecture** (`Domain`, `Application`, `Infrastructure`, `Api`)
+* **Frontend Desktop:** .NET MAUI (Windows / WinUI 3) seguindo padrão **MVVM** com `CommunityToolkit.Mvvm`, leitura dinâmica de versão via Assembly e publicação *Self-Contained*
+* **Banco de Dados & Migrations:** Entity Framework Core com **MySQL** (migrations em `Infrastructure/Migrations`) e **SQLite** (criação e upgrade incremental automático em `DatabaseMigration.cs`)
+* **Mensageria, Relatórios & Cloud:** RabbitMQ (`RabbitMQ.Client`), Azure Blob Storage (`Azure.Storage.Blobs`), QuestPDF, integração HTTP com ViaCEP e e-mail transacional (Brevo)
 * **Validação & Mapeamento:** FluentValidation e Mapster
-* **Qualidade e Testes:** Cobertura com testes unitários (`xUnit`, `Shouldly`, `Moq`, `Bogus`) e testes de integração end-to-end com banco real via **Testcontainers (MySQL)**
-* **Deploy:** `Dockerfile` multi-stage para a API e script de instalador Windows para o cliente Desktop
+* **Testes Automatizados:** `xUnit`, `Shouldly`, `Moq`, `Bogus` e integração end-to-end com banco MySQL real via **Testcontainers**
 
 ---
 
 ## Estrutura da Solução
 
-* `src/Backend/` - Camadas da API (`Domain`, `Application`, `Infrastructure`, `Api`)
-* `src/Shared/` - Contratos de comunicação (`Communication`) e exceções/mensagens localizadas (`Exception`)
-* `src/Frontend/WestmarchBook.Desktop/` - Aplicativo desktop em .NET MAUI
-* `tests/` - Projetos de testes (`Validators.Tests`, `UseCases.Tests`, `WebApi.Tests`, `Desktop.Tests` e `CommonTestUtilities`)
+* `src/Backend/` — Camadas da API (`Domain`, `Application`, `Infrastructure`, `Api`)
+* `src/Shared/` — Contratos DTO (`Communication`) e exceções/mensagens localizadas (`Exception`)
+* `src/Frontend/WestmarchBook.Desktop/` — Aplicativo Desktop (.NET MAUI / Windows)
+* `tests/` — Suítes de testes (`Validators.Tests`, `UseCases.Tests`, `WebApi.Tests`, `Desktop.Tests` e `CommonTestUtilities`)
 
 ---
 
 ## Como Executar
 
 1. Clone o repositório e certifique-se de ter o **.NET 10 SDK** instalado.
-2. Configure `appsettings.json` / `appsettings.Development.json` na API (MySQL ou SQLite e `JsonWebToken:SigningKey`; opcionalmente RabbitMQ, Blob Storage, Google OAuth e e-mail).
-3. Execute `WestmarchBook.Api` ou suba via `Dockerfile`.
-4. Rode os testes:
-   * Unitários: `dotnet test tests/Validators.Tests/Validators.Tests.csproj` e `dotnet test tests/UseCases.Tests/UseCases.Tests.csproj`
-   * Integração (requer Docker): `dotnet test tests/WebApi.Tests/WebApi.Tests.csproj -- xUnit.ParallelizeTestCollections=false`
+2. **Modo Desktop Local (SQLite):** Execute `WestmarchBook.Desktop` (o arquivo `appsettings.json` já aponta para SQLite, criando automaticamente `%LocalApplicationData%\WestmarchBook\westmarchbook.db`).
+3. **Modo API / Produção:** Configure `appsettings.json` / `appsettings.Development.json` em `WestmarchBook.Api` (MySQL ou SQLite, `JsonWebToken:SigningKey`, e opcionalmente RabbitMQ, Azure Blob Storage, Google OAuth e SMTP) e execute `WestmarchBook.Api` ou suba via `Dockerfile`.
+4. **Rodar os testes:**
+   * `dotnet test tests/Validators.Tests/Validators.Tests.csproj`
+   * `dotnet test tests/UseCases.Tests/UseCases.Tests.csproj`
+   * `dotnet test tests/Desktop.Tests/Desktop.Tests.csproj`
+   * `dotnet test tests/WebApi.Tests/WebApi.Tests.csproj` *(requer Docker ativo para Testcontainers)*
 
-Para o histórico detalhado de versões, consulte o [CHANGELOG.md](./CHANGELOG.md).
+Para o histórico detalhado por versão, consulte o [CHANGELOG.md](./CHANGELOG.md).
