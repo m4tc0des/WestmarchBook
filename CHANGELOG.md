@@ -1,5 +1,19 @@
 # Changelog - WestmarchBook
 
+## [2.3.3] - 2026-12-02
+Consolidação da arquitetura local com remoção do login Google, adição do Relatório de Leitores, exposição dos 4 endpoints de relatório na API, limpeza da tela de Login e correção visual de ícones no Windows 10.
+
+### Adicionado & Melhorado
+- **Relatório de Leitores (`GenerateReaderReportUseCase` / `ReaderReportGeneratorService`):** Adicionado o 4º relatório completo à Central de Relatórios (com pré-visualização idêntica ao PDF via QuestPDF), exibindo código, status de cadastro, nome completo, telefone formatado, e-mail, documentos (CPF/RG), endereço completo e situação na biblioteca (*Liberado*, *Com empréstimo*, *Bloqueado*), com filtros por **Nome/CPF/RG/Telefone**, **Status de Cadastro**, **Situação na Biblioteca**, **Cidade** e **UF**.
+- **Endpoints REST de Relatórios na API:** Adicionados filtros via query string em `GET /books/report` (`BooksController`) e criados os endpoints `GET /authors/report` (`AuthorsController`), `GET /readers/report` (`ReadersController`) e `GET /rents/report` (`RentsController`), com testes automatizados em `UseCases.Tests`, `Desktop.Tests` e `WebApi.Tests`.
+- **Tela de Login Otimizada (`LoginWindow.xaml`):** Layout enxuto e direto focado no fluxo local (e-mail, senha, *Permanecer conectado*, recuperação de senha e cadastro), removendo cabeçalhos redundantes.
+
+### Removido
+- **Login Social com Google:** Removido completamente do Frontend Desktop (`MauiGoogleLoginService`, `GoogleLoginWindow`, `LoginViewModel` e `ApiBaseUrl`), do Backend (`AuthenticationController`, `Program.cs`, pacote `Google.Apis.Auth.AspNetCore3`, UseCases `WithExternalProvider`, `ExternalLoginReturnUrlOptions`, `RequestExternalLoginJson`, `ExternalLoginInfo` e `appsettings*.json`) e dos testes obsoletos.
+
+### Corrigido
+- **Compatibilidade de Ícones no Windows 10 (`EyeIconView`):** Substituídos os glifos da fonte `Segoe Fluent Icons` (que não vem instalada no Windows 10 e renderizava como quadrados `□`) por ícones vetoriais nativos em `<Path>`/`<Ellipse>` nos botões de exibir/ocultar senha (**Login**, **Cadastro**, **Recuperação de Senha** e **Acesso Restrito**), **Ver Capa**, **Ver Autor** e na tela de **Configurações**.
+
 ## [2.3.1] - 2026-12-01
 Atualização focada em correções de bugs reportados no uso em Desktop, edição de Tipos de Item e reconstrução completa da Central de Relatórios.
 
