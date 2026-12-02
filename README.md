@@ -63,4 +63,4 @@ O **WestmarchBook** centraliza toda a rotina operacional da biblioteca e catalog
    * `dotnet test tests/Desktop.Tests/Desktop.Tests.csproj`
    * `dotnet test tests/WebApi.Tests/WebApi.Tests.csproj` *(requer Docker ativo para Testcontainers)*
 
-Para o histórico detalhado por versão, consulte o [CHANGELOG.md](./CHANGELOG.md).
+Para o histórico detalhado por versão, consulte o [CHANGELOG.md](./CHANGELOG.md) com as notas de atualizações.
