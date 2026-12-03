@@ -97,6 +97,15 @@ namespace WestmarchBook.Exception {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Não é possível excluir um empréstimo que já foi devolvido..
+        /// </summary>
+        public static string ERROR_RENT_CANNOT_BE_DELETED_RETURNED {
+            get {
+                return ResourceManager.GetString("ERROR_RENT_CANNOT_BE_DELETED_RETURNED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sua sessão expirou. Faça login novamente..
         /// </summary>
         public static string EXPIRED_REFRESH_TOKEN {
@@ -806,5 +815,10 @@ namespace WestmarchBook.Exception {
         public static string VALIDATION_RENT_BOOK_COPIES_DUPLICATED => ResourceManager.GetString("VALIDATION_RENT_BOOK_COPIES_DUPLICATED", resourceCulture);
         public static string RENT_ITEM_NOT_FOUND => ResourceManager.GetString("RENT_ITEM_NOT_FOUND", resourceCulture);
         public static string RENT_ITEM_ALREADY_RETURNED => ResourceManager.GetString("RENT_ITEM_ALREADY_RETURNED", resourceCulture);
+        public static string VALIDATION_SYSTEM_SETTING_DEFAULT_RENT_DAYS_INVALID => ResourceManager.GetString("VALIDATION_SYSTEM_SETTING_DEFAULT_RENT_DAYS_INVALID", resourceCulture);
+        public static string VALIDATION_SYSTEM_SETTING_MAX_BOOKS_PER_RENT_INVALID => ResourceManager.GetString("VALIDATION_SYSTEM_SETTING_MAX_BOOKS_PER_RENT_INVALID", resourceCulture);
+        public static string VALIDATION_RENT_MAX_BOOKS_LIMIT_EXCEEDED => ResourceManager.GetString("VALIDATION_RENT_MAX_BOOKS_LIMIT_EXCEEDED", resourceCulture);
+        public static string VALIDATION_PASSWORD_INCORRECT => ResourceManager.GetString("VALIDATION_PASSWORD_INCORRECT", resourceCulture);
+        public static string VALIDATION_USER_LOCAL_PASSWORD_NOT_SET => ResourceManager.GetString("VALIDATION_USER_LOCAL_PASSWORD_NOT_SET", resourceCulture);
     }
 }

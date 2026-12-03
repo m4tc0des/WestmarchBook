@@ -423,6 +423,9 @@
   <data name="ERROR_READER_CANNOT_BE_DELETED_HAS_RENTS" xml:space="preserve">
     <value>Este leitor não pode ser excluído pois possui histórico de empréstimos.</value>
   </data>
+  <data name="ERROR_RENT_CANNOT_BE_DELETED_RETURNED" xml:space="preserve">
+    <value>Não é possível excluir um empréstimo que já foi devolvido.</value>
+  </data>
   <data name="VALIDATION_RENT_ITEMS_REQUIRED" xml:space="preserve">
     <value>Ao menos um exemplar deve ser informado no empréstimo.</value>
   </data>
@@ -434,5 +437,20 @@
   </data>
   <data name="RENT_ITEM_ALREADY_RETURNED" xml:space="preserve">
     <value>Este item do empréstimo já foi devolvido.</value>
+  </data>
+  <data name="VALIDATION_SYSTEM_SETTING_DEFAULT_RENT_DAYS_INVALID" xml:space="preserve">
+    <value>O prazo padrão de empréstimo deve ser maior que zero.</value>
+  </data>
+  <data name="VALIDATION_SYSTEM_SETTING_MAX_BOOKS_PER_RENT_INVALID" xml:space="preserve">
+    <value>O limite máximo de livros por leitor deve ser maior que zero.</value>
+  </data>
+  <data name="VALIDATION_RENT_MAX_BOOKS_LIMIT_EXCEEDED" xml:space="preserve">
+    <value>O leitor atingiu ou excedeu o limite máximo de {0} livro(s) emprestado(s) simultaneamente.</value>
+  </data>
+  <data name="VALIDATION_PASSWORD_INCORRECT" xml:space="preserve">
+    <value>Senha incorreta. Informe a senha do usuário conectado.</value>
+  </data>
+  <data name="VALIDATION_USER_LOCAL_PASSWORD_NOT_SET" xml:space="preserve">
+    <value>Esta conta foi autenticada por provedor externo e não possui senha local definida.</value>
   </data>
 </root>
