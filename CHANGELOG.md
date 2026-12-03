@@ -1,5 +1,31 @@
 # Changelog - WestmarchBook
 
+## [2.4.0] - 2026-12-03
+Atualização focada em escalabilidade para acervos grandes (SQLite e MySQL via Repository Pattern), navegação sob demanda, ordenação por colunas, melhorias visuais e proteção de regra de negócio na exclusão de empréstimos.
+
+### Adicionado & Melhorado
+- **Paginação de Livros em Banco de Dados (`50` por página):**
+  - Implementados `GetPagedActiveBooks(BookPagedFilterDto)`, `CountActiveBooks()` e `GetActiveBookCopyByTombo(string)` em `IBookReadOnlyRepository` / `BookRepository` (`Skip`/`Take`, filtros e ordenação direto no SQL, compatível com **SQLite** e **MySQL**).
+  - Barra de paginação (`◀ Anterior`, `Próxima ▶` e resumo `Página X de Y`) integrada via `PaginationState` nas abas **Pesquisar**, **Livros** e no modal **Selecionar Livro e Exemplar Disponível** em **Empréstimos**, além de busca pontual no banco ao usar **Bipar Tombo**.
+- **Dashboard Leve e Consulta Sob Demanda:**
+  - Contador de livros do Dashboard passa a utilizar `CountActiveBooks()` (`COUNT(*)` no banco) em vez de carregar todo o catálogo na abertura ou ao trocar de aba, e os filtros da **Central de Relatórios** passam a ser carregados somente ao abrir a tela de relatórios.
+  - Clicar nos cards do Dashboard consulta a base atualizada no momento e abre a tela já preenchida (*Total de Livros* lista os primeiros 50 livros por ID; *Leitores Ativos*, *Empréstimos Vencendo*, *Vencidos* e *Leitores Bloqueados* carregam os registros correspondentes, alertando quando não há leitores bloqueados).
+- **Abertura em Branco e Inclusão Imediata:**
+  - As abas **Pesquisar**, **Livros**, **Autores**, **Editoras**, **Leitores** e **Empréstimos**, além dos modais de seleção de **Leitor** e **Livro** no empréstimo, passam a iniciar em branco ao navegar pelo menu lateral, carregando registros apenas após pesquisa ou clique em **Pesquisar / Buscar / Mostrar Todos** (mantendo **Gêneros** carregado automaticamente e exibindo imediatamente na grade apenas o registro recém-cadastrado após inclusão).
+- **Ordenação Silenciosa por Clique nos Cabeçalhos:**
+  - Todas as grades principais e modais passam a iniciar ordenadas por **ID crescente** e alternam ordenação crescente/decrescente ao clicar no título das colunas (**Pesquisar**, **Livros**, **Autores**, **Editoras**, **Leitores**, **Empréstimos** — incluindo datas mais recentes primeiro — e modais de seleção de leitor, livro e autores).
+- **Filtro "Mostrar Inativos" e Formatação de Documentos/Telefone em Leitores:**
+  - Leitores inativos ficam ocultos por padrão na grade de **Leitores**, com novo checkbox **Mostrar Inativos** ao lado direito do botão **Ativar / Desativar**.
+  - Exibição formatada de **Telefone**, **CPF** e **RG** nas grades e detalhes de leitores/empréstimos.
+  - Busca expandida no modal de livro para empréstimo contemplando **ID**, **Título**, **ISBN** (com ou sem hífen) e **Autor**, com padronização visual azul nos botões **Buscar** e **OK**.
+- **Regra de Negócio na Exclusão de Empréstimos (`DeleteRentByIdUseCase`):**
+  - Novo caso de uso `IDeleteRentByIdUseCase` / `DeleteRentByIdUseCase` e chave de erro `ERROR_RENT_CANNOT_BE_DELETED_RETURNED` impedindo na camada `Application`, na `RentsViewModel` e na UI a exclusão de empréstimos com status **Devolvido** (ou com item devolvido), mantendo a exclusão permitida apenas para empréstimos **Em Aberto**.
+
+### Corrigido
+- **Atualização de Status Após Devolução em Tela em Branco:** Corrigido em `RentsViewModel` (`SyncVisibleRentAfterMutation`) o bug em que o registro devolvido logo após ser cadastrado permanecia visualmente com status **EM ABERTO** até nova pesquisa.
+- **Máscaras de Digitação e Apagamento em Leitores:** Corrigidos os formatadores de **CPF**, **RG** (5 a 13 caracteres) e **Telefone** para aceitar todos os dígitos esperados e permitir apagar todo o conteúdo do campo sem travamentos.
+- **Limpeza Visual em Relatórios e Rodapé de Paginação:** Removidos rótulos redundantes da **Central de Relatórios** (*"1. Escolha o Relatório"*, subtítulo e indicador *"Disponível"* em verde) e corrigido o rodapé de paginação no `MainWindow.xaml` (substituição de `Border` com `StrokeThickness` múltiplo por separador fino de 1px em fundo branco).
+
 ## [2.3.3] - 2026-12-02
 Consolidação da arquitetura local com remoção do login Google, adição do Relatório de Leitores, exposição dos 4 endpoints de relatório na API, limpeza da tela de Login e correção visual de ícones no Windows 10.
 
