@@ -453,4 +453,58 @@
   <data name="VALIDATION_USER_LOCAL_PASSWORD_NOT_SET" xml:space="preserve">
     <value>Esta conta foi autenticada por provedor externo e não possui senha local definida.</value>
   </data>
+  <data name="VALIDATION_SMTP_HOST_REQUIRED" xml:space="preserve">
+    <value>O servidor SMTP (Host) é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_SMTP_PORT_INVALID" xml:space="preserve">
+    <value>A porta SMTP deve estar entre 1 e 65535.</value>
+  </data>
+  <data name="VALIDATION_SMTP_USERNAME_REQUIRED" xml:space="preserve">
+    <value>O usuário SMTP é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_SMTP_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>A senha/chave SMTP é obrigatória.</value>
+  </data>
+  <data name="VALIDATION_SMTP_FROM_EMAIL_REQUIRED" xml:space="preserve">
+    <value>O e-mail remetente é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_SMTP_FROM_EMAIL_INVALID" xml:space="preserve">
+    <value>O e-mail remetente informado é inválido.</value>
+  </data>
+  <data name="VALIDATION_SMTP_FROM_NAME_REQUIRED" xml:space="preserve">
+    <value>O nome do remetente é obrigatório.</value>
+  </data>
+  <data name="EMAIL_SETTINGS_NOT_CONFIGURED" xml:space="preserve">
+    <value>Configurações de e-mail (SMTP) não configuradas. Acesse Configurações &gt; E-mail para informar os dados de envio.</value>
+  </data>
+  <data name="VALIDATION_BOOK_VOLUME_INVALID" xml:space="preserve">
+    <value>O volume do livro deve ser maior que zero.</value>
+  </data>
+  <data name="VALIDATION_BOOK_CUTTERS_REQUIRED" xml:space="preserve">
+    <value>Informe um código Cutter para cada autor vinculado ao livro.</value>
+  </data>
+  <data name="VALIDATION_BOOK_CUTTERS_DUPLICATED" xml:space="preserve">
+    <value>Não é permitido repetir autores ou códigos Cutter no mesmo livro.</value>
+  </data>
+  <data name="VALIDATION_BOOK_CUTTER_CODE_ALREADY_EXISTS" xml:space="preserve">
+    <value>O código Cutter '{0}' já está associado a outro livro cadastrado.</value>
+  </data>
+  <data name="VALIDATION_BOOK_CUTTER_AUTHOR_MISMATCH" xml:space="preserve">
+    <value>Os códigos Cutter informados devem corresponder exatamente aos autores do livro.</value>
+  </data>
+  <data name="VALIDATION_DONOR_NAME_REQUIRED" xml:space="preserve">
+    <value>O nome do doador é obrigatório.</value>
+  </data>
+  <data name="VALIDATION_DONOR_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>O nome do doador não deve ultrapassar 150 caracteres.</value>
+  </data>
+  <data name="VALIDATION_DONOR_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>O doador informado já está cadastrado.</value>
+  </data>
+  <data name="VALIDATION_DONOR_NOT_FOUND" xml:space="preserve">
+    <value>Não conseguimos encontrar este doador.</value>
+  </data>
+  <data name="VALIDATION_DONOR_HAS_LINKED_BOOKS" xml:space="preserve">
+    <value>Este doador não pode ser excluído pois possui livros vinculados.</value>
+  </data>
 </root>

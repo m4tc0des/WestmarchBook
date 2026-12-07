@@ -820,5 +820,23 @@ namespace WestmarchBook.Exception {
         public static string VALIDATION_RENT_MAX_BOOKS_LIMIT_EXCEEDED => ResourceManager.GetString("VALIDATION_RENT_MAX_BOOKS_LIMIT_EXCEEDED", resourceCulture);
         public static string VALIDATION_PASSWORD_INCORRECT => ResourceManager.GetString("VALIDATION_PASSWORD_INCORRECT", resourceCulture);
         public static string VALIDATION_USER_LOCAL_PASSWORD_NOT_SET => ResourceManager.GetString("VALIDATION_USER_LOCAL_PASSWORD_NOT_SET", resourceCulture);
+        public static string VALIDATION_SMTP_HOST_REQUIRED => ResourceManager.GetString("VALIDATION_SMTP_HOST_REQUIRED", resourceCulture);
+        public static string VALIDATION_SMTP_PORT_INVALID => ResourceManager.GetString("VALIDATION_SMTP_PORT_INVALID", resourceCulture);
+        public static string VALIDATION_SMTP_USERNAME_REQUIRED => ResourceManager.GetString("VALIDATION_SMTP_USERNAME_REQUIRED", resourceCulture);
+        public static string VALIDATION_SMTP_PASSWORD_REQUIRED => ResourceManager.GetString("VALIDATION_SMTP_PASSWORD_REQUIRED", resourceCulture);
+        public static string VALIDATION_SMTP_FROM_EMAIL_REQUIRED => ResourceManager.GetString("VALIDATION_SMTP_FROM_EMAIL_REQUIRED", resourceCulture);
+        public static string VALIDATION_SMTP_FROM_EMAIL_INVALID => ResourceManager.GetString("VALIDATION_SMTP_FROM_EMAIL_INVALID", resourceCulture);
+        public static string VALIDATION_SMTP_FROM_NAME_REQUIRED => ResourceManager.GetString("VALIDATION_SMTP_FROM_NAME_REQUIRED", resourceCulture);
+        public static string EMAIL_SETTINGS_NOT_CONFIGURED => ResourceManager.GetString("EMAIL_SETTINGS_NOT_CONFIGURED", resourceCulture);
+        public static string VALIDATION_BOOK_VOLUME_INVALID => ResourceManager.GetString("VALIDATION_BOOK_VOLUME_INVALID", resourceCulture);
+        public static string VALIDATION_BOOK_CUTTERS_REQUIRED => ResourceManager.GetString("VALIDATION_BOOK_CUTTERS_REQUIRED", resourceCulture);
+        public static string VALIDATION_BOOK_CUTTERS_DUPLICATED => ResourceManager.GetString("VALIDATION_BOOK_CUTTERS_DUPLICATED", resourceCulture);
+        public static string VALIDATION_BOOK_CUTTER_CODE_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_BOOK_CUTTER_CODE_ALREADY_EXISTS", resourceCulture);
+        public static string VALIDATION_BOOK_CUTTER_AUTHOR_MISMATCH => ResourceManager.GetString("VALIDATION_BOOK_CUTTER_AUTHOR_MISMATCH", resourceCulture);
+        public static string VALIDATION_DONOR_NAME_REQUIRED => ResourceManager.GetString("VALIDATION_DONOR_NAME_REQUIRED", resourceCulture);
+        public static string VALIDATION_DONOR_NAME_MAX_LENGTH => ResourceManager.GetString("VALIDATION_DONOR_NAME_MAX_LENGTH", resourceCulture);
+        public static string VALIDATION_DONOR_NAME_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_DONOR_NAME_ALREADY_EXISTS", resourceCulture);
+        public static string VALIDATION_DONOR_NOT_FOUND => ResourceManager.GetString("VALIDATION_DONOR_NOT_FOUND", resourceCulture);
+        public static string VALIDATION_DONOR_HAS_LINKED_BOOKS => ResourceManager.GetString("VALIDATION_DONOR_HAS_LINKED_BOOKS", resourceCulture);
     }
 }
