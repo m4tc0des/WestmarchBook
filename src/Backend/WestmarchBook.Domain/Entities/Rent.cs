@@ -2,15 +2,10 @@
 
 namespace WestmarchBook.Domain.Entities;
 
-public class Rent
+public class Rent : EntityBase
 {
-    public long Id { get; set; }
-    public long ReaderId { get; set; }
+    public int ReaderId { get; set; }
     public Reader Reader { get; set; } = null!;
-    public long BookCopyId { get; set; }
-    public BookCopy BookCopy { get; set; } = null!;
     public DateTime RentDate { get; set; } = DateTime.UtcNow;
-    public DateTime? ActualReturnDate { get; set; }
-    public DateTime ExpectedReturnDate { get; set; }
-    public RentStatus RentStatus { get; set; } = RentStatus.Active;
+    public ICollection<RentItem> Items { get; set; } = [];
 }
