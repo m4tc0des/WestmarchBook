@@ -33,7 +33,7 @@ public class IStorageServiceBuilder
 
     public void VerifyDeleteBookIllustrationCalled(int times = 1)
     {
-        _mock.Verify(service => service.DeleteBookIllustration(It.IsAny<long>()), Times.Exactly(times));
+        _mock.Verify(service => service.DeleteBookIllustration(It.IsAny<int>()), Times.Exactly(times));
     }
 
     public void VerifyUploadAuthorIllustrationCalled(int times = 1)
@@ -46,7 +46,20 @@ public class IStorageServiceBuilder
 
     public void VerifyDeleteAuthorIllustrationCalled(int times = 1)
     {
-        _mock.Verify(service => service.DeleteAuthorIllustration(It.IsAny<long>()), Times.Exactly(times));
+        _mock.Verify(service => service.DeleteAuthorIllustration(It.IsAny<int>()), Times.Exactly(times));
+    }
+
+    public void VerifyUploadReaderImageCalled(int times = 1)
+    {
+        _mock.Verify(service => service.UploadReaderImage(
+            It.IsAny<Reader>(),
+            It.IsAny<Stream>(),
+            It.IsAny<string>()), Times.Exactly(times));
+    }
+
+    public void VerifyDeleteReaderImageCalled(int times = 1)
+    {
+        _mock.Verify(service => service.DeleteReaderImage(It.IsAny<int>()), Times.Exactly(times));
     }
 
     public void VerifyDeleteUserFilesCalled(int times = 1)
@@ -68,14 +81,17 @@ public class IStorageServiceBuilder
     {
         var mock = new Mock<IStorageService>();
 
-        mock.Setup(service => service.GetProfilePictureUrl(It.IsAny<long>()))
-            .Returns((long userId) => $"https://storage.test/user-{userId}/profile-picture.png");
+        mock.Setup(service => service.GetProfilePictureUrl(It.IsAny<int>()))
+            .Returns((int userId) => $"https://storage.test/user-{userId}/profile-picture.png");
 
-        mock.Setup(service => service.GetBookIllustrationUrl(It.IsAny<long>()))
-            .Returns((long bookId) => $"https://storage.test/book-{bookId}/cover.png");
+        mock.Setup(service => service.GetBookIllustrationUrl(It.IsAny<int>()))
+            .Returns((int bookId) => $"https://storage.test/book-{bookId}/cover.png");
 
-        mock.Setup(service => service.GetAuthorIllustrationUrl(It.IsAny<long>()))
-            .Returns((long authorId) => $"https://storage.test/author-{authorId}/photo.png");
+        mock.Setup(service => service.GetAuthorIllustrationUrl(It.IsAny<int>()))
+            .Returns((int authorId) => $"https://storage.test/author-{authorId}/photo.png");
+
+        mock.Setup(service => service.GetReaderImageUrl(It.IsAny<int>()))
+            .Returns((int readerId) => $"https://storage.test/reader-{readerId}/reader-photo.png");
 
         mock.Setup(service => service.UploadProfilePicture(
                 It.IsAny<User>(),
@@ -95,10 +111,19 @@ public class IStorageServiceBuilder
                 It.IsAny<string>()))
             .Returns(Task.CompletedTask);
 
-        mock.Setup(service => service.DeleteBookIllustration(It.IsAny<long>()))
+        mock.Setup(service => service.UploadReaderImage(
+                It.IsAny<Reader>(),
+                It.IsAny<Stream>(),
+                It.IsAny<string>()))
             .Returns(Task.CompletedTask);
 
-        mock.Setup(service => service.DeleteAuthorIllustration(It.IsAny<long>()))
+        mock.Setup(service => service.DeleteBookIllustration(It.IsAny<int>()))
+            .Returns(Task.CompletedTask);
+
+        mock.Setup(service => service.DeleteAuthorIllustration(It.IsAny<int>()))
+            .Returns(Task.CompletedTask);
+
+        mock.Setup(service => service.DeleteReaderImage(It.IsAny<int>()))
             .Returns(Task.CompletedTask);
 
         mock.Setup(service => service.DeleteUserFiles(It.IsAny<User>()))
