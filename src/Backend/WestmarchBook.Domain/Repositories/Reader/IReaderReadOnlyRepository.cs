@@ -1,10 +1,15 @@
+using WestmarchBook.Domain.Dtos;
+
 namespace WestmarchBook.Domain.Repositories.Reader;
 
 public interface IReaderReadOnlyRepository
 {
-    Task<Entities.Reader?> GetById(long readerId);
-    Task<bool> ExisteActiveReaderWithEmail(string email, long readId);
-    Task<bool> ExisteActiveReaderWithDocumentNumber(string documentNumber, long readerId = 0);
+    Task<Entities.Reader?> GetById(int readerId);
+    Task<Entities.Reader?> GetByIdAnyStatus(int readerId);
+    Task<bool> ExisteActiveReaderWithEmail(string email, int readId);
+    Task<bool> ExisteActiveReaderWithDocumentNumber(string documentNumber, int readerId = 0);
     Task<IList<Entities.Reader>> GetAllActive();
-    Task<long> GetLastReaderId();
+    Task<IList<Entities.Reader>> GetAll();
+    Task<IList<Entities.Reader>> FilterForReport(ReaderReportFilterDto filter);
+    Task<int> GetLastReaderId();
 }
