@@ -1,7 +1,7 @@
-﻿using WestmarchBook.Communication.Requests;
+using WestmarchBook.Communication.Requests;
 using WestmarchBook.Communication.Responses;
 
-namespace WestmarchBook.Api.Token.UseRefreshToken;
+namespace WestmarchBook.Application.UseCases.Token.UseRefreshToken;
 
 public interface IUseRefreshTokenUseCase
 {
