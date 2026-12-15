@@ -1,6 +1,7 @@
 using Bogus;
 using WestmarchBook.Domain.Entities;
 using WestmarchBook.Domain.Enums;
+using WestmarchBook.Domain.ValueObjects;
 
 namespace CommonTestUtilities.Entities;
 
@@ -12,14 +13,23 @@ public class ReaderBuilder
             .RuleFor(r => r.FullName, faker => faker.Person.FullName)
             .RuleFor(r => r.Email, faker => faker.Internet.Email())
             .RuleFor(r => r.Phone, faker => faker.Phone.PhoneNumber("119########"))
-            .RuleFor(r => r.DocumentNumber, _ => GenerateValidCpf())
-            .RuleFor(r => r.City, _ => "Salvador")
-            .RuleFor(r => r.Status, _ => ReaderStatus.Good);
+            .RuleFor(r => r.CpfNumber, _ => GenerateValidCpf())
+            .RuleFor(r => r.RgNumber, faker => faker.Random.Replace("#########"))
+            .RuleFor(r => r.Status, _ => ReaderStatus.Good)
+            .RuleFor(r => r.Address, faker => new Address
+            {
+                Street = faker.Address.StreetName(),
+                Number = "100",
+                Neighborhood = "Centro",
+                City = "Salvador",
+                StateUf = StateUf.BA,
+                ZipCode = "40000000"
+            });
     }
 
     public static string GenerateValidCpf()
     {
-        var random = new Random();
+        var random = Random.Shared;
         var numbers = new int[9];
         for (int i = 0; i < 9; i++)
             numbers[i] = random.Next(0, 10);
