@@ -2,11 +2,12 @@
 
 namespace WestmarchBook.Domain.Entities;
 
-public class BookCopy
+public class BookCopy : EntityBase
 {
-    public long Id { get; set; }
-    public long BookId { get; set; }
+    public int BookId { get; set; }
     public string RegistrationNumber { get; set; } = string.Empty;
+    public string? TomboNumber { get; set; }
     public Book Book { get; set; } = null!;
     public CopyStatus CopyStatus { get; set; } = CopyStatus.Available;
+    public ICollection<RentItem> RentItems { get; set; } = [];
 }
