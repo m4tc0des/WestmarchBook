@@ -1,4 +1,4 @@
-﻿using WestmarchBook.Communication.Requests;
+using WestmarchBook.Communication.Requests;
 using WestmarchBook.Communication.Responses;
 using WestmarchBook.Domain.Entities;
 using WestmarchBook.Domain.Repositories;
@@ -7,9 +7,9 @@ using WestmarchBook.Domain.Repositories.User;
 using WestmarchBook.Domain.Security.Tokens;
 using WestmarchBook.Exception.ExceptionsBase;
 
-namespace WestmarchBook.Api.Token.UseRefreshToken;
+namespace WestmarchBook.Application.UseCases.Token.UseRefreshToken;
 
-public class UseRefreshTokenUseCase: IUseRefreshTokenUseCase
+public class UseRefreshTokenUseCase : IUseRefreshTokenUseCase
 {
     private const int ExpirationTimeInDays = 15;
     private readonly IRefreshTokenWriteOnlyRepository _refreshTokenWriteOnlyRepository;
@@ -19,7 +19,8 @@ public class UseRefreshTokenUseCase: IUseRefreshTokenUseCase
     private readonly IRefreshTokenGenerator _refreshTokenGenerator;
     private readonly IUnitOfWork _unitOfWork;
 
-    public UseRefreshTokenUseCase(IRefreshTokenWriteOnlyRepository refreshTokenWriteOnlyRepository,
+    public UseRefreshTokenUseCase(
+        IRefreshTokenWriteOnlyRepository refreshTokenWriteOnlyRepository,
         IRefreshTokenReadOnlyRepository refreshTokenReadOnlyRepository,
         IUserReadOnlyRepository userReadOnlyRepository,
         IAccessTokenGenerator accessTokenGenerator,
@@ -45,6 +46,7 @@ public class UseRefreshTokenUseCase: IUseRefreshTokenUseCase
         if (isValid == false) throw new RefreshTokenExpiredException();
 
         var user = await _userReadOnlyRepository.GetById(refreshToken.UserId);
+        if (user is null) throw new RefreshTokenExpiredException();
 
         var newRefreshToken = new RefreshToken
         {
@@ -58,7 +60,7 @@ public class UseRefreshTokenUseCase: IUseRefreshTokenUseCase
 
         return new ResponseTokensJson
         {
-            AccessToken = _accessTokenGenerator.Generate(user!),
+            AccessToken = _accessTokenGenerator.Generate(user),
             RefreshToken = newRefreshToken.Value
         };
     }
