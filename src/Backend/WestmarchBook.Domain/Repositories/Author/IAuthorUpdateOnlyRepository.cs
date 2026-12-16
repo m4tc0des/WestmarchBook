@@ -2,6 +2,6 @@
 
 public interface IAuthorUpdateOnlyRepository
 {
-    Task<Entities.Author?> GetById(long authorId);
+    Task<Entities.Author?> GetById(int authorId);
     void Update(Entities.Author author);
 }
