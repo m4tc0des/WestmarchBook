@@ -4,5 +4,5 @@ public interface IAuthorWriteOnlyRepository
 {
     Task Add(Entities.Author author);
     void Update(Entities.Author author);
-    Task<bool> DeleteById(long authorId);
+    Task<bool> DeleteById(int authorId);
 }
