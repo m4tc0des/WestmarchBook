@@ -1,3 +1,3 @@
 namespace WestmarchBook.Domain.Messaging;
 
-public sealed record AccountDeletionMessage(long UserId, DateTime ScheduledAt);
+public sealed record AccountDeletionMessage(int UserId, DateTime ScheduledAt);

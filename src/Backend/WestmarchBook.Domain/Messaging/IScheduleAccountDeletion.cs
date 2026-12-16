@@ -2,5 +2,5 @@
 
 public interface IScheduleAccountDeletion
 {
-    Task Schedule(long userId);
+    Task Schedule(int userId);
 }
