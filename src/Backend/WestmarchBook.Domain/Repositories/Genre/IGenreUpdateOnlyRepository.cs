@@ -2,6 +2,6 @@ namespace WestmarchBook.Domain.Repositories.Genre;
 
 public interface IGenreUpdateOnlyRepository
 {
-    Task<Entities.Genre?> GetById(long genreId);
+    Task<Entities.Genre?> GetById(int genreId);
     void Update(Entities.Genre genre);
 }

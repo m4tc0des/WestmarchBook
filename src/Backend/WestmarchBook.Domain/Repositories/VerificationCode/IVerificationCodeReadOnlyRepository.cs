@@ -2,6 +2,5 @@
 
 public interface IVerificationCodeReadOnlyRepository
 {
-    Task<Entities.VerificationCode?> GetCode(long userId, string code, Enums.VerificationCodeType type);
-    Task<Entities.VerificationCode?> GetExternalLoginCode(string code);
+    Task<Entities.VerificationCode?> GetCode(int userId, string code, Enums.VerificationCodeType type);
 }
