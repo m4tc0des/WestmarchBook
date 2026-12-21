@@ -18,7 +18,7 @@ public class GetAuthorByIdUseCase : IGetAuthorByIdUseCase
         _storageService = storageService;
     }
 
-    public async Task<ResponseAuthorJson> Execute(long id)
+    public async Task<ResponseAuthorJson> Execute(int id)
     {
         var author = await _authorReadRepository.GetById(id);
 
