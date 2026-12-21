@@ -2,6 +2,6 @@
 
 public interface IBookDeleteOnlyRepository
 {
-    Task<bool> DeleteById(long bookId);
-    Task<bool> InactiveById(long bookId);
+    Task<bool> DeleteById(int bookId);
+    Task<bool> InactiveById(int bookId);
 }
