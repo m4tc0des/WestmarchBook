@@ -3,6 +3,6 @@
 public interface IUserUpdateOnlyRepository
 {
     void UpdateProfile(Entities.User user);
-    Task UpdatePassword(long userId, string passwordHash);
-    Task UpdateProfilePictureStatus(long userId, bool hasProfilePicture);
+    Task UpdatePassword(int userId, string passwordHash);
+    Task UpdateProfilePictureStatus(int userId, bool hasProfilePicture);
 }
