@@ -15,7 +15,7 @@ public class GetPublisherByIdUseCase : IGetPublisherByIdUseCase
         _publisherReadRepository = publisherReadRepository;
     }
 
-    public async Task<ResponsePublisherJson> Execute(long id)
+    public async Task<ResponsePublisherJson> Execute(int id)
     {
         var publisher = await _publisherReadRepository.GetById(id);
 
