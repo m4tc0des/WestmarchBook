@@ -21,7 +21,7 @@ public class DeleteAuthorByIdUseCase : IDeleteAuthorByIdUseCase
         _storageService = storageService;
     }
 
-    public async Task Execute(long id)
+    public async Task Execute(int id)
     {
         var author = await _authorReadRepository.GetById(id);
 
