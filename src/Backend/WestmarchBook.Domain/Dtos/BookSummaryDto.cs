@@ -1,3 +1,3 @@
 ﻿namespace WestmarchBook.Domain.Dtos;
 
-public record BookSummaryDto(long Id, string Title);
+public record BookSummaryDto(int Id, string Title, bool HasImage);

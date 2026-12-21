@@ -1,11 +1,9 @@
-using WestmarchBook.Domain.Enums;
-
 namespace WestmarchBook.Domain.Dtos;
 
 public record BookFilterDto()
 {
     public string? SearchTerm { get; init; } = string.Empty;
-    public Genre? Genre { get; init; }
-    public long? PublisherId { get; set; }
-    public long? AuthorId { get; set; }
+    public int? GenreId { get; init; }
+    public int? PublisherId { get; set; }
+    public int? AuthorId { get; set; }
 }
