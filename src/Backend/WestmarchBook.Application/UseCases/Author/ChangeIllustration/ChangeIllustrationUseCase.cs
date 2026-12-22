@@ -23,7 +23,7 @@ public class ChangeIllustrationUseCase : IChangeIllustrationUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task Execute(long authorId, Stream authorIllustration)
+    public async Task Execute(int authorId, Stream authorIllustration)
     {
         var contentType = authorIllustration.DetectImageContentType();
 
