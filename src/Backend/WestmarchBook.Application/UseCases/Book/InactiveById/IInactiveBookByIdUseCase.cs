@@ -2,5 +2,5 @@
 
 public interface IInactiveBookByIdUseCase
 {
-    Task Execute(long id);
+    Task Execute(int id);
 }

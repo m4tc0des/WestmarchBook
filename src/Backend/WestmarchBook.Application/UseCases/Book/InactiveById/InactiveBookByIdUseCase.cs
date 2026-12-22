@@ -13,11 +13,10 @@ public class InactiveBookByIdUseCase : IInactiveBookByIdUseCase
         _bookDeleteRepository = bookDeleteRepository;
     }
 
-    public async Task Execute(long id)
+    public async Task Execute(int id)
     {
         var inactive = await _bookDeleteRepository.InactiveById(id);
 
         if (inactive == false) throw new NotFoundException(ResourceMessagesException.VALIDATION_BOOK_NOT_FOUND);
-
     }
 }
