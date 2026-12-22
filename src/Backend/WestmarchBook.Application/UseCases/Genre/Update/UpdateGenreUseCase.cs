@@ -22,7 +22,7 @@ public class UpdateGenreUseCase : IUpdateGenreUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task Execute(long id, RequestUpdateGenreJson request)
+    public async Task Execute(int id, RequestUpdateGenreJson request)
     {
         var genre = await _genreUpdateRepository.GetById(id);
         if (genre is null)
@@ -38,7 +38,7 @@ public class UpdateGenreUseCase : IUpdateGenreUseCase
         await _unitOfWork.Commit();
     }
 
-    private async Task ValidateAndThrowOnFailures(long currentGenreId, RequestUpdateGenreJson request)
+    private async Task ValidateAndThrowOnFailures(int currentGenreId, RequestUpdateGenreJson request)
     {
         var result = new UpdateGenreValidator().Validate(request);
         if (result.IsValid == false)
