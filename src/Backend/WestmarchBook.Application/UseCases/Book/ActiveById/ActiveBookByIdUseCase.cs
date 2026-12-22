@@ -13,7 +13,7 @@ public class ActiveBookByIdUseCase : IActiveBookByIdUseCase
         _bookReadRepository = bookReadRepository;
     }
 
-    public async Task Execute(long id)
+    public async Task Execute(int id)
     {
         var active = await _bookReadRepository.ActiveById(id);
 

@@ -2,5 +2,5 @@
 
 public interface IActiveBookByIdUseCase
 {
-    Task Execute(long id);
+    Task Execute(int id);
 }
