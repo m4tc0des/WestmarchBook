@@ -4,5 +4,5 @@ namespace WestmarchBook.Application.UseCases.Genre.GetById;
 
 public interface IGetGenreByIdUseCase
 {
-    Task<ResponseGenreJson> Execute(long id);
+    Task<ResponseGenreJson> Execute(int id);
 }

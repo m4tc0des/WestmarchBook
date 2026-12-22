@@ -15,7 +15,7 @@ public class GetGenreByIdUseCase : IGetGenreByIdUseCase
         _genreReadRepository = genreReadRepository;
     }
 
-    public async Task<ResponseGenreJson> Execute(long id)
+    public async Task<ResponseGenreJson> Execute(int id)
     {
         var genre = await _genreReadRepository.GetById(id);
         if (genre is null)
