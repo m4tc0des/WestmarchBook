@@ -17,7 +17,7 @@ public class DeleteGenreByIdUseCase : IDeleteGenreByIdUseCase
         _genreWriteRepository = genreWriteRepository;
     }
 
-    public async Task Execute(long id)
+    public async Task Execute(int id)
     {
         var genre = await _genreReadRepository.GetById(id);
         if (genre is null)
