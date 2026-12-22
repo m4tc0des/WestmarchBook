@@ -4,5 +4,5 @@ namespace WestmarchBook.Application.UseCases.Author.Update;
 
 public interface IUpdateAuthorUseCase
 {
-    Task Execute(long id, RequestUpdateAuthorJson request, Stream? authorIllustration = null);
+    Task Execute(int id, RequestUpdateAuthorJson request, Stream? authorIllustration = null);
 }

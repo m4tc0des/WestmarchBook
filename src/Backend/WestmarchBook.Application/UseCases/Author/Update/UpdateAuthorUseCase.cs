@@ -27,7 +27,7 @@ public class UpdateAuthorUseCase : IUpdateAuthorUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task Execute(long id, RequestUpdateAuthorJson request, Stream? authorIllustration = null)
+    public async Task Execute(int id, RequestUpdateAuthorJson request, Stream? authorIllustration = null)
     {
         var author = await _authorUpdateRepository.GetById(id);
 
@@ -67,7 +67,7 @@ public class UpdateAuthorUseCase : IUpdateAuthorUseCase
         }
     }
 
-    private async Task ValidateAndThrowOnFailures(long currentAuthorId, RequestUpdateAuthorJson request)
+    private async Task ValidateAndThrowOnFailures(int currentAuthorId, RequestUpdateAuthorJson request)
     {
         var result = new UpdateAuthorValidator().Validate(request);
 
