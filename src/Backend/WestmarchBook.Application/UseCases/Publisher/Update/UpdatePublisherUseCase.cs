@@ -22,7 +22,7 @@ public class UpdatePublisherUseCase : IUpdatePublisherUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task Execute(long id, RequestUpdatePublisherJson request)
+    public async Task Execute(int id, RequestUpdatePublisherJson request)
     {
         var publisher = await _publisherUpdateRepository.GetById(id);
 
@@ -40,7 +40,7 @@ public class UpdatePublisherUseCase : IUpdatePublisherUseCase
         await _unitOfWork.Commit();
     }
 
-    private async Task ValidateAndThrowOnFailures(long currentPublisherId, RequestUpdatePublisherJson request)
+    private async Task ValidateAndThrowOnFailures(int currentPublisherId, RequestUpdatePublisherJson request)
     {
         var result = new UpdatePublisherValidator().Validate(request);
 

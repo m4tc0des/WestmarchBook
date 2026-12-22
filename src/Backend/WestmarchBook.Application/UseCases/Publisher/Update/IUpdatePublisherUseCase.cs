@@ -4,5 +4,5 @@ namespace WestmarchBook.Application.UseCases.Publisher.Update;
 
 public interface IUpdatePublisherUseCase
 {
-    Task Execute(long id, RequestUpdatePublisherJson request);
+    Task Execute(int id, RequestUpdatePublisherJson request);
 }
