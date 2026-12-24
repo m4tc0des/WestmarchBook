@@ -838,5 +838,18 @@ namespace WestmarchBook.Exception {
         public static string VALIDATION_DONOR_NAME_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_DONOR_NAME_ALREADY_EXISTS", resourceCulture);
         public static string VALIDATION_DONOR_NOT_FOUND => ResourceManager.GetString("VALIDATION_DONOR_NOT_FOUND", resourceCulture);
         public static string VALIDATION_DONOR_HAS_LINKED_BOOKS => ResourceManager.GetString("VALIDATION_DONOR_HAS_LINKED_BOOKS", resourceCulture);
+        public static string VALIDATION_WHATSAPP_DUE_SOON_TEMPLATE_REQUIRED => ResourceManager.GetString("VALIDATION_WHATSAPP_DUE_SOON_TEMPLATE_REQUIRED", resourceCulture);
+        public static string VALIDATION_WHATSAPP_OVERDUE_TEMPLATE_REQUIRED => ResourceManager.GetString("VALIDATION_WHATSAPP_OVERDUE_TEMPLATE_REQUIRED", resourceCulture);
+        public static string LICENSE_KEY_REQUIRED => ResourceManager.GetString("LICENSE_KEY_REQUIRED", resourceCulture);
+        public static string LICENSE_KEY_INVALID => ResourceManager.GetString("LICENSE_KEY_INVALID", resourceCulture);
+        public static string LICENSE_KEY_WRONG_INSTALLATION => ResourceManager.GetString("LICENSE_KEY_WRONG_INSTALLATION", resourceCulture);
+        public static string LICENSE_KEY_EXPIRED => ResourceManager.GetString("LICENSE_KEY_EXPIRED", resourceCulture);
+        public static string LICENSE_EXPIRED_CONTACT => ResourceManager.GetString("LICENSE_EXPIRED_CONTACT", resourceCulture);
+        public static string LICENSE_CLOCK_TAMPERED => ResourceManager.GetString("LICENSE_CLOCK_TAMPERED", resourceCulture);
+        public static string VALIDATION_BOOK_REGISTRATIONNUMBER_DUPLICATED => ResourceManager.GetString("VALIDATION_BOOK_REGISTRATIONNUMBER_DUPLICATED", resourceCulture);
+        public static string VALIDATION_BOOK_REGISTRATIONNUMBER_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_BOOK_REGISTRATIONNUMBER_ALREADY_EXISTS", resourceCulture);
+        public static string VALIDATION_BOOK_TOMBO_MAX_LENGTH => ResourceManager.GetString("VALIDATION_BOOK_TOMBO_MAX_LENGTH", resourceCulture);
+        public static string APP_ALREADY_RUNNING_TITLE => ResourceManager.GetString("APP_ALREADY_RUNNING_TITLE", resourceCulture);
+        public static string APP_ALREADY_RUNNING_MESSAGE => ResourceManager.GetString("APP_ALREADY_RUNNING_MESSAGE", resourceCulture);
     }
 }

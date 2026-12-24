@@ -507,4 +507,43 @@
   <data name="VALIDATION_DONOR_HAS_LINKED_BOOKS" xml:space="preserve">
     <value>Este doador não pode ser excluído pois possui livros vinculados.</value>
   </data>
+  <data name="VALIDATION_WHATSAPP_DUE_SOON_TEMPLATE_REQUIRED" xml:space="preserve">
+    <value>Informe a mensagem padrão para empréstimos próximos ao vencimento.</value>
+  </data>
+  <data name="VALIDATION_WHATSAPP_OVERDUE_TEMPLATE_REQUIRED" xml:space="preserve">
+    <value>Informe a mensagem padrão para empréstimos em atraso.</value>
+  </data>
+  <data name="LICENSE_KEY_REQUIRED" xml:space="preserve">
+    <value>Informe a chave de licença para ativação.</value>
+  </data>
+  <data name="LICENSE_KEY_INVALID" xml:space="preserve">
+    <value>A chave de licença informada é inválida.</value>
+  </data>
+  <data name="LICENSE_KEY_WRONG_INSTALLATION" xml:space="preserve">
+    <value>Esta chave de licença foi gerada para outra instalação e não é válida para este código.</value>
+  </data>
+  <data name="LICENSE_KEY_EXPIRED" xml:space="preserve">
+    <value>A chave de licença informada já está expirada.</value>
+  </data>
+  <data name="LICENSE_EXPIRED_CONTACT" xml:space="preserve">
+    <value>O período da licença expirou. Entre em contato com a equipe de desenvolvimento pelo telefone/WhatsApp (75) 9 9194-2337 para a adesão de uma nova licença.</value>
+  </data>
+  <data name="LICENSE_CLOCK_TAMPERED" xml:space="preserve">
+    <value>Detectamos inconsistência na data/hora do computador. Ajuste o relógio corretamente ou entre em contato com a equipe de desenvolvimento pelo telefone/WhatsApp (75) 9 9194-2337.</value>
+  </data>
+  <data name="VALIDATION_BOOK_REGISTRATIONNUMBER_DUPLICATED" xml:space="preserve">
+    <value>Não é permitido informar números de registro duplicados.</value>
+  </data>
+  <data name="VALIDATION_BOOK_REGISTRATIONNUMBER_ALREADY_EXISTS" xml:space="preserve">
+    <value>O número de registro informado já está cadastrado.</value>
+  </data>
+  <data name="VALIDATION_BOOK_TOMBO_MAX_LENGTH" xml:space="preserve">
+    <value>O número de tombo não pode ter mais de 50 caracteres.</value>
+  </data>
+  <data name="APP_ALREADY_RUNNING_TITLE" xml:space="preserve">
+    <value>Sistema Já Aberto</value>
+  </data>
+  <data name="APP_ALREADY_RUNNING_MESSAGE" xml:space="preserve">
+    <value>O sistema já está em execução neste computador. Verifique a janela aberta na barra de tarefas.</value>
+  </data>
 </root>
