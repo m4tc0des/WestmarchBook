@@ -371,3 +371,15 @@ FodyWeavers.xsd
 *.db-wal
 /src/Backend/WestmarchBook.Api/appsettings.json
 *.json
+
+
+# License generator and private signing keys (developer-only)
+WestmarchBook.LicenseGenerator/
+*.pem
+*.lic
+
+# Embedded MySQL distribution binaries (local installer packaging only)
+/installer/mysql/*
+!/installer/mysql/README.txt
+
+/installer
