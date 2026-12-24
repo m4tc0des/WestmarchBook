@@ -2,5 +2,5 @@ namespace WestmarchBook.Application.UseCases.Publisher.DeleteById;
 
 public interface IDeletePublisherByIdUseCase
 {
-    Task Execute(long id);
+    Task Execute(int id);
 }

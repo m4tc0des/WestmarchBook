@@ -17,7 +17,7 @@ public class DeletePublisherByIdUseCase : IDeletePublisherByIdUseCase
         _publisherWriteRepository = publisherWriteRepository;
     }
 
-    public async Task Execute(long id)
+    public async Task Execute(int id)
     {
         var publisher = await _publisherReadRepository.GetById(id);
 
