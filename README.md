@@ -7,6 +7,8 @@ Sistema completo de gerenciamento de biblioteca desenvolvido com **Clean Archite
 ## O que o projeto resolve
 
 O **WestmarchBook** centraliza toda a rotina operacional da biblioteca e catalogação bibliográfica, controle individual de exemplares por número de Tombo, cadastro completo de leitores, empréstimos com múltiplos exemplares, relatórios em PDF e parâmetros configuráveis da instituição em uma única solução estruturada para manutenção e evolução contínua.
+<img width="1123" height="747" alt="Screenshot_1" src="https://github.com/user-attachments/assets/b11bc689-b891-422a-95bf-f300003c1b3a" />
+
 
 ---
 
