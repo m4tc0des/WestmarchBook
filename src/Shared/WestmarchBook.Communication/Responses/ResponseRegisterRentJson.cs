@@ -2,5 +2,5 @@
 
 public class ResponseRegisterRentJson
 {
-    public long RentId { get; set; }
+    public int RentId { get; set; }
 }

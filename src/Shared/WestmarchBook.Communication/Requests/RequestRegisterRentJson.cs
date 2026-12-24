@@ -1,10 +1,7 @@
-﻿using WestmarchBook.Communication.Enums;
-
-namespace WestmarchBook.Communication.Requests;
+﻿namespace WestmarchBook.Communication.Requests;
 
 public class RequestRegisterRentJson
 {
-    public long ReaderId { get; set; }
-    public long BookCopyId { get; set; }
-    public DateTime ExpectedReturnDate { get; set; }
+    public int ReaderId { get; set; }
+    public IList<RequestRegisterRentItemJson> Items { get; set; } = [];
 }
