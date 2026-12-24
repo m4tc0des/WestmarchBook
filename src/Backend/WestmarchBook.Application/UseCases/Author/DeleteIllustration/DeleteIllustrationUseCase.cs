@@ -22,7 +22,7 @@ public class DeleteIllustrationUseCase : IDeleteIllustrationUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task Execute(long authorId)
+    public async Task Execute(int authorId)
     {
         var author = await _authorUpdateRepository.GetById(authorId);
 
