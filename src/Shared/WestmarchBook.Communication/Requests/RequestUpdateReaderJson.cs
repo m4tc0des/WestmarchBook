@@ -3,8 +3,9 @@ namespace WestmarchBook.Communication.Requests;
 public class RequestUpdateReaderJson
 {
     public string FullName { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
+    public string? Email { get; set; }
     public string Phone { get; set; } = string.Empty;
-    public string DocumentNumber { get; set; } = string.Empty;
-    public string? City { get; set; }
+    public string? RgNumber { get; set; }
+    public string? CpfNumber { get; set; }
+    public RequestAddressJson? Address { get; set; }
 }
