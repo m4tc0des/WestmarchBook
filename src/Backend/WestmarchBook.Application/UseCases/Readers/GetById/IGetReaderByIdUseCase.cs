@@ -4,5 +4,5 @@ namespace WestmarchBook.Application.UseCases.Readers.GetById;
 
 public interface IGetReaderByIdUseCase
 {
-    Task<ResponseReaderJson> Execute(long id);
+    Task<ResponseReaderJson> Execute(int id);
 }
