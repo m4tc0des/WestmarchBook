@@ -23,7 +23,7 @@ public class DeleteUserAccountPermanentlyUseCase : IDeleteUserAccountPermanently
         _unitOfWork = unitOfWork;
     }
 
-    public async Task Execute(long userId)
+    public async Task Execute(int userId)
     {
         var user = await _userReadOnlyRepository.GetByIdForDeletion(userId);
 

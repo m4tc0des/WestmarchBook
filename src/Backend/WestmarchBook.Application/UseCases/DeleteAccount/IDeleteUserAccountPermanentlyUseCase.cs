@@ -2,5 +2,5 @@
 
 public interface IDeleteUserAccountPermanentlyUseCase
 {
-    Task Execute(long userId);
+    Task Execute(int userId);
 }
