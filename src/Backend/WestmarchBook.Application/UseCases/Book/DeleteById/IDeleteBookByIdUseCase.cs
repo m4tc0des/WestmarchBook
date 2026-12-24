@@ -2,5 +2,5 @@
 
 public interface IDeleteBookByIdUseCase
 {
-    Task Execute(long id);
+    Task Execute(int id);
 }
