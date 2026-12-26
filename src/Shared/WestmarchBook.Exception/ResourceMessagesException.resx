@@ -546,4 +546,25 @@
   <data name="APP_ALREADY_RUNNING_MESSAGE" xml:space="preserve">
     <value>O sistema já está em execução neste computador. Verifique a janela aberta na barra de tarefas.</value>
   </data>
+  <data name="VALIDATION_READER_RG_ALREADY_EXISTS" xml:space="preserve">
+    <value>O RG informado já está cadastrado para outro leitor.</value>
+  </data>
+  <data name="VALIDATION_READER_NAME_AND_PHONE_ALREADY_EXISTS" xml:space="preserve">
+    <value>Já existe um leitor ativo cadastrado com este mesmo nome completo e telefone.</value>
+  </data>
+  <data name="CONCURRENCY_OPERATION_BUSY" xml:space="preserve">
+    <value>Outro terminal está finalizando uma alteração neste mesmo registro. Aguarde um instante e tente novamente.</value>
+  </data>
+  <data name="BACKUP_ONLY_AVAILABLE_ON_SERVER_TITLE" xml:space="preserve">
+    <value>Backup Centralizado no Servidor</value>
+  </data>
+  <data name="BACKUP_ONLY_AVAILABLE_ON_SERVER_MESSAGE" xml:space="preserve">
+    <value>Os backups da base de dados são configurados e executados diretamente no computador Servidor.</value>
+  </data>
+  <data name="SERVER_STATUS_NOT_CONFIGURED" xml:space="preserve">
+    <value>(não configurado)</value>
+  </data>
+  <data name="DATABASE_SERVER_NOT_CONFIGURED" xml:space="preserve">
+    <value>O endereço ou nome do Servidor não foi configurado no arquivo config.json.</value>
+  </data>
 </root>

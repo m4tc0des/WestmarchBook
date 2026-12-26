@@ -851,5 +851,12 @@ namespace WestmarchBook.Exception {
         public static string VALIDATION_BOOK_TOMBO_MAX_LENGTH => ResourceManager.GetString("VALIDATION_BOOK_TOMBO_MAX_LENGTH", resourceCulture);
         public static string APP_ALREADY_RUNNING_TITLE => ResourceManager.GetString("APP_ALREADY_RUNNING_TITLE", resourceCulture);
         public static string APP_ALREADY_RUNNING_MESSAGE => ResourceManager.GetString("APP_ALREADY_RUNNING_MESSAGE", resourceCulture);
+        public static string VALIDATION_READER_RG_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_READER_RG_ALREADY_EXISTS", resourceCulture);
+        public static string VALIDATION_READER_NAME_AND_PHONE_ALREADY_EXISTS => ResourceManager.GetString("VALIDATION_READER_NAME_AND_PHONE_ALREADY_EXISTS", resourceCulture);
+        public static string CONCURRENCY_OPERATION_BUSY => ResourceManager.GetString("CONCURRENCY_OPERATION_BUSY", resourceCulture);
+        public static string BACKUP_ONLY_AVAILABLE_ON_SERVER_TITLE => ResourceManager.GetString("BACKUP_ONLY_AVAILABLE_ON_SERVER_TITLE", resourceCulture);
+        public static string BACKUP_ONLY_AVAILABLE_ON_SERVER_MESSAGE => ResourceManager.GetString("BACKUP_ONLY_AVAILABLE_ON_SERVER_MESSAGE", resourceCulture);
+        public static string SERVER_STATUS_NOT_CONFIGURED => ResourceManager.GetString("SERVER_STATUS_NOT_CONFIGURED", resourceCulture);
+        public static string DATABASE_SERVER_NOT_CONFIGURED => ResourceManager.GetString("DATABASE_SERVER_NOT_CONFIGURED", resourceCulture);
     }
 }
