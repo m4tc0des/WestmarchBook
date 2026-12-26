@@ -5,5 +5,5 @@ namespace WestmarchBook.Application.UseCases.Author.Register;
 
 public interface IRegisterAuthorUseCase
 {
-    Task<ResponseRegisterAuthorJson> Execute(RequestRegisterAuthorJson request);
+    Task<ResponseRegisterAuthorJson> Execute(RequestRegisterAuthorJson request, Stream? authorIllustration = null);
 }
