@@ -383,3 +383,6 @@ WestmarchBook.LicenseGenerator/
 !/installer/mysql/README.txt
 
 /installer
+/Dockerfile
+/gerar-instalador.ps1
+/GEMINI.md
