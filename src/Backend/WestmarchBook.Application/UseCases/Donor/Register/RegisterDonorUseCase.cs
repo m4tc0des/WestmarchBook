@@ -2,6 +2,7 @@ using WestmarchBook.Communication.Requests;
 using WestmarchBook.Communication.Responses;
 using WestmarchBook.Domain.Repositories;
 using WestmarchBook.Domain.Repositories.Donor;
+using WestmarchBook.Domain.Services.Concurrency;
 using WestmarchBook.Exception;
 using WestmarchBook.Exception.ExceptionsBase;
 
@@ -12,19 +13,23 @@ public class RegisterDonorUseCase : IRegisterDonorUseCase
     private readonly IDonorWriteOnlyRepository _donorWriteRepository;
     private readonly IDonorReadOnlyRepository _donorReadRepository;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IConcurrencyLockService _concurrencyLock;
 
     public RegisterDonorUseCase(
         IDonorWriteOnlyRepository donorWriteRepository,
         IDonorReadOnlyRepository donorReadRepository,
-        IUnitOfWork unitOfWork)
+        IUnitOfWork unitOfWork,
+        IConcurrencyLockService? concurrencyLock = null)
     {
         _donorWriteRepository = donorWriteRepository;
         _donorReadRepository = donorReadRepository;
         _unitOfWork = unitOfWork;
+        _concurrencyLock = concurrencyLock ?? NoOpConcurrencyLockService.Instance;
     }
 
     public async Task<ResponseRegisterDonorJson> Execute(RequestRegisterDonorJson request)
     {
+        await using var _ = await _concurrencyLock.AcquireLockAsync("wb:catalog");
         await Validate(request);
 
         var donor = new Domain.Entities.Donor
